@@ -1,0 +1,11 @@
+# MT5 Bridge Server — standalone requirements
+# Install in the Python environment that runs mt5_bridge.py:
+#   - Windows dev: C:\Users\nyaga\Documents\.venv
+#   - Ubuntu/Wine: Wine Python 3.11 at C:\mt5_bridge\venv (inside Wine)
+#
+# pip install -r requirements.txt
+
+MetaTrader5>=5.0.45
+flask>=3.0.0
+requests>=2.31.0
+python-dotenv>=1.0.0

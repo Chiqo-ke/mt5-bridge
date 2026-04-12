@@ -19,12 +19,17 @@ import MetaTrader5 as mt5
 from flask import Flask, request, jsonify
 
 # ── Logging ──────────────────────────────────────────────────────────────────
+# Create logs directory alongside the script if it doesn't exist
+_log_dir = os.path.join(os.path.dirname(__file__), 'logs')
+os.makedirs(_log_dir, exist_ok=True)
+_log_file = os.path.join(_log_dir, 'mt5_bridge.log')
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
         logging.StreamHandler(sys.stdout),
-        logging.FileHandler("C:/mt5_bridge/mt5_bridge.log"),
+        logging.FileHandler(_log_file),
     ],
 )
 log = logging.getLogger("mt5_bridge")
